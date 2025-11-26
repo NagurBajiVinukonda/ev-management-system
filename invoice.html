@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #131314;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .modal-content {
+            background-color: #131314;
+            color: white;
+        }
+        .modal-header, .modal-footer {
+            background-color: #004080;
+        }
+        .invoice-container {
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .invoice-header h1 {
+            font-size: 2rem;
+        }
+        .invoice-table {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .invoice-table td, .invoice-table th {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .invoice-table th {
+            background-color: #f4f4f4;
+        }
+        .total-section {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .total-section .total-row {
+            margin-bottom: 5px;
+        }
+        .btn-primary {
+            background-color: #004080;
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal for Payment Confirmation -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentModalLabel">Confirm Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Invoice content inside modal body -->
+                    <div class="invoice-container">
+    <div class="invoice-header">
+        <h1>CHARGELAB</h1>
+        <p><strong>Customer:</strong> Condo Management Inc. <br>
+           123 Yonge Street, Toronto, ON M5C 1W4 <br>
+           <strong>Contact:</strong> Jane Smith, 1 (800) 636-0996 <br>
+           <strong>Email:</strong> jsmith@condomanagement.com</p>
+    </div>
+    
+    <div class="transaction-report">
+        <h3>Transaction Report</h3>
+        <p><strong>Report Number:</strong> 123456 <br>
+           <strong>Start Date:</strong> Oct 1, 2020 <br>
+           <strong>End Date:</strong> Oct 31, 2020</p>
+    </div>
+
+    <table class="invoice-table">
+        <thead>
+            <tr>
+                <th>DESCRIPTION</th>
+                <th>ENERGY (kWh)</th>
+                <th>TIME (hrs)</th>
+                <th>AMOUNT ($)</th>
+            </tr>
+        </thead>
+        <tbody id="invoice-items">
+            <!-- Dynamic Content will be injected here -->
+            <tr>
+                <td>Slot ID</td>
+                <td id="invoice-slot-id"></td>
+                <td>Energy used</td>
+                <td id="invoice-amount"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <div class="total-row">
+            <strong>Total Usage Stats:</strong> 1,441.5 kWh / 246.53 hrs
+        </div>
+        <div class="total-row">
+            <strong>Total Revenue Collected:</strong> $184.90
+        </div>
+        <div class="total-row">
+            <strong>ChargeLab Fees:</strong> $18.49
+        </div>
+        <div class="total-row">
+            <strong>Total Deposit:</strong> $166.41
+        </div>
+    </div>
+</div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="confirm-payment-btn">Confirm Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Response -->
+    <div id="payment-response"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample invoice data (this would typically come from your server)
+        const invoiceData = [
+            { description: "Parking space 16", energy: "138.9 kWh", time: "24.80 hrs", amount: "$18.60" },
+            { description: "Parking space 29B", energy: "326.5 kWh", time: "56.29 hrs", amount: "$42.22" },
+            { description: "Parking space 32A", energy: "258.2 kWh", time: "44.52 hrs", amount: "$33.39" },
+            { description: "Parking space 36", energy: "221.1 kWh", time: "38.12 hrs", amount: "$28.59" },
+            { description: "Parking space 42A", energy: "496.8 kWh", time: "82.80 hrs", amount: "$62.10" }
+        ];
+
+        // Function to populate the invoice table in the modal
+        function populateInvoice() {
+            const invoiceItemsTable = document.getElementById('invoice-items');
+            invoiceData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.description}</td>
+                    <td>${item.energy}</td>
+                    <td>${item.time}</td>
+                    <td>${item.amount}</td>
+                `;
+                invoiceItemsTable.appendChild(row);
+            });
+        }
+
+        document.getElementById('confirm-payment-btn').addEventListener('click', function() {
+            const paymentResponse = document.getElementById('payment-response');
+            
+            // Display success message in response section
+            paymentResponse.innerHTML = "<p class='text-success'>Payment successful! You will be redirected shortly.</p>";
+            paymentResponse.style.display = 'block';
+            
+            // Alert and navigate to the homepage
+            alert("Payment successful!");
+            
+            // Redirect after a brief delay to allow user to see the alert
+            setTimeout(function() {
+                window.location.href = "user-action.html"; // Navigate to user-action.html page
+            }, 2000); // 2-second delay
+        });
+
+        // Populate invoice content when the modal is shown
+        document.getElementById('paymentModal').addEventListener('show.bs.modal', populateInvoice);
+    </script>
+</body>
+</html>

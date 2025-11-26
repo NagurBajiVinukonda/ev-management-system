@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Request</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #131314;
+            color: white;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #004080;
+            padding: 1rem;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-links {
+            font-family: Poppins;
+        }
+        
+        .hero {
+            position: relative;
+            background: url('bg1.webp') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-family: Poppins;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            font-family: Poppins;
+        }
+
+        .action-section {
+            margin: 20px;
+        }
+
+        .card {
+            background-color: #131314;
+            color: white;
+            border: none;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: #004080;
+            color: #fff;
+            text-align: center;
+            font-weight: bold;
+            font-family: Poppins;
+        }
+
+        .card-body {
+            padding: 20px;
+            background-color: #131314;
+            color: white;
+            font-family: Poppins;
+        }
+
+        .card-body select, .card-body input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #1f1c1c;
+            border-radius: 5px;
+        }
+
+        .card-body button {
+            background-color: #004080;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .card-body button:hover {
+            background-color: #003366;
+        }
+
+        .center-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .center-card .card {
+            width: 300px;
+        }
+
+        footer {
+            background-color: #131314;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            font-family: Poppins;
+        }
+
+        /* Styling for the response message */
+        .response-message {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #28a745;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+        }
+
+        .response-error {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #dc3545;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="user-action.html">
+                <img src="logo.png" alt="Logo">
+            </a>
+            <a href="user-action.html" class="nav-links">Home</a>
+            <a href="user-viewCenters.html" class="nav-links">View Centers</a>
+            <a href="user-processPayment.html" class="nav-links">Process Payment</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div>
+            <h1>Welcome to Slot Requests</h1>
+            <p>Select a location to view available EV centers</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+       <div class="action-section" id="slot-request">
+        <div class="card">
+            <div class="card-header">
+                <h4>Slot Request</h4>
+            </div>
+            <div class="card-body">
+                <label for="slot-username">Username:</label>
+                <input type="text" id="slot-username" placeholder="Enter your username" readonly><br><br>
+
+                <label for="slot-location-dropdown">Select Location:</label>
+                <select id="slot-location-dropdown">
+                    <option value="">Select Location</option>
+                    <option value="Tirupathi">Tirupathi</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                </select><br><br>
+
+                <label for="time-slot">Time Slot:</label>
+                <input type="text" id="time-slot" placeholder="Enter time slot"><br><br>
+
+                <button id="request-slot-btn">Request Slot</button>
+                <div id="slot-response">
+                    <!-- Slot response message will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 EV Charging Billing System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Function to fetch username from sessionStorage
+        window.onload = function() {
+            const username = sessionStorage.getItem('username'); // Get username from sessionStorage
+            if (username) {
+                document.getElementById("slot-username").value = username; // Populate the username field
+            } else {
+                // If username is not found, redirect to login page
+                window.location.href = 'user-login.html'; // Redirect to login if no username found
+            }
+        }
+
+        // JavaScript function for handling slot requests
+        document.getElementById("request-slot-btn").addEventListener("click", async function() {
+            const username = document.getElementById("slot-username").value;
+            const location = document.getElementById("slot-location-dropdown").value;
+            const timeSlot = document.getElementById("time-slot").value;
+
+            const responseMessageDiv = document.getElementById("slot-response");
+
+            if (!username || !location || !timeSlot) {
+                responseMessageDiv.innerHTML = '<div class="response-error">Please fill out all fields.</div>';
+                return;
+            }
+
+            try {
+                // Construct the request payload
+                const slotRequest = {
+                    username: username,
+                    location: location,
+                    timeSlot: timeSlot,
+                    status: "PENDING",
+                    paymentStatus: "PENDING"
+                };
+
+                // Send POST request to the backend API
+                const response = await fetch("http://localhost:8080/api/user/slot-request", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "json"
+                    },
+                    body: JSON.stringify(slotRequest)
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    responseMessageDiv.innerHTML = `<div class="response-message">Slot request received: Slot ID ${data.SlotId}. ${data.msg}</div>`;
+                    alert(`Slot request received: Slot ID ${data.SlotId}. ${data.msg}`);
+                } else {
+                    responseMessageDiv.innerHTML = `<div class="response-error">${data.msg || "Failed to request slot"}</div>`;
+                    alert(`${data.msg || "Failed to request slot"}`);
+                }
+            } catch (error) {
+                responseMessageDiv.innerHTML = '<div class="response-error">An error occurred while requesting the slot.</div>';
+                console.error(error);
+            }
+        });
+    </script>
+
+</body>
+</html>

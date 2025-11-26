@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Action - Add EV Owner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('bg1.webp') no-repeat center center/cover;
+            height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #004080;
+            padding: 1rem;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-links{
+            font-family: Poppins;
+        }
+
+        .action-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            font-family: Poppins;
+        }
+
+        .action-card h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color:#505a64;
+            font-family: Poppins;
+            font-size: 20px;
+        }
+
+        .action-card label {
+            color: #505a64;
+            font-weight: bold;
+        }
+
+        .action-card button {
+            background-color: #004080;
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .action-card button:hover {
+            background-color: #002a5c;
+        }
+
+        .action-card select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: #131314;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            font-family: Poppins;
+        }
+
+        .response-message {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #28a745;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+        }
+
+        .response-error {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #dc3545;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav  class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="admin-page.html">
+                <img src="logo.png" alt="Logo">
+            </a>
+            <a href="admin-page.html" class="nav-links">Home</a>
+        </div>
+    </nav>
+
+    <div class="action-container">
+        <div class="action-card">
+            <h2>Add EV Owner</h2>
+            <form id="addEvOwnerForm">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username:</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password:</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location:</label>
+                    <select id="location" name="location" class="form-control" required>
+                        <option value="">Select Location</option>
+                        <option value="Tirupathi">Tirupathi</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Visakhapatnam">Visakhapatnam</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                    </select>
+                </div>
+
+                <!-- New City Field -->
+                <div class="mb-3">
+                    <label for="city" class="form-label">City:</label>
+                    <select id="city" name="city" class="form-control" required>
+                        <option value="">Select City</option>
+                    </select>
+                </div>
+
+                <button type="submit">Add EV Owner</button>
+                <button type="reset" class="btn btn-secondary mt-2">Reset</button>
+            </form>
+            <p id="responseMessage" class="mt-3"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 EV Charging Billing System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const cityOptions = {
+            "Tirupathi": ["Taj Tirupati Charging Station", "Hotel Bliss","World of Titan Charging Station","Taaza Kitchen Charging Station"],
+            "Chennai": [" Sai Nagar Ambattur Industrial Estate", "Kaliamman Main Road, Koyembedu", "Old No. 90, New No. 1090, E.V.R. Periyar High Road", "Near Main Entrance, Mahindra World City"],
+            "Visakhapatnam" : ["Leelamahal Daba gardens Rd","Nakkapalli,Nh-5 Nakkapalli Mandal-Lock No.T1 Vempadu","28-2-48, Suryabagh, Jagadamba Junction"],
+            "Bangalore": ["No 553 Therant Tower Electric F Block Sahakar Nagar", "Near Grur Bus Stop Jakkur Main Road Opposite to Flying School","Ambedkar Bheedhi, Sampangi Rama Nagara"],
+            "Mumbai": ["32J Nehru Road Santacruz East", "6 Lake Road Sadan Wadi Bhandup West", "Ground Floor Lal Bahadur Shastri Marg Parking Lot Kurl"],
+            "Hyderabad": ["Hyderabad Next Galleria 2 Hitec City", "Alekhya Tower Opposite LB Nagar", "Indian Oil Petrol Pump NH 44 Ruby Block Kompally"]
+        };
+
+        // Handle location selection change
+        document.getElementById("location").addEventListener("change", function () {
+            const location = this.value;
+            const citySelect = document.getElementById("city");
+            
+            // Clear previous city options
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            // If location is selected, populate the city dropdown
+            if (cityOptions[location]) {
+                cityOptions[location].forEach(city => {
+                    const option = document.createElement("option");
+                    option.value = city;
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            }
+        });
+
+        document.getElementById("addEvOwnerForm").addEventListener("submit", async function(event) {
+            event.preventDefault(); // Prevent the form from submitting traditionally
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const email = document.getElementById("email").value;
+            const location = document.getElementById("location").value;
+            const city = document.getElementById("city").value; // Get the city value
+
+            try {
+                const response = await fetch("http://localhost:8080/api/admin/add-ev-owner", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "json"
+                    },
+                    body: JSON.stringify({ username, password, email, location, city }) // Include city in request body
+                });
+
+                const data = await response.json();
+                const responseMessage = document.getElementById("responseMessage");
+
+                // Reset any previous classes
+                responseMessage.classList.remove("response-message", "response-error");
+
+                if (response.ok) {
+                    // Add success class and display success message
+                    responseMessage.classList.add("response-message");
+                    responseMessage.innerText = `EV Owner added successfully. Owner ID: ${data.OwnerId}`;
+                    document.getElementById("addEvOwnerForm").reset();
+                } else {
+                    // Add error class and display error message
+                    responseMessage.classList.add("response-error");
+                    responseMessage.innerText = data.msg || "Failed to add EV Owner";
+                }
+            } catch (error) {
+                const responseMessage = document.getElementById("responseMessage");
+                responseMessage.classList.remove("response-message", "response-error");
+                responseMessage.classList.add("response-error");
+                responseMessage.innerText = "An error occurred while adding the EV Owner.";
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>
